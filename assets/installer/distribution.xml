@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>__NAME__</title>
+    <conclusion file="conclusion.html"/>
+    <options customize="never" require-scripts="true" hostArchitectures="arm64,x86_64" minOSVersion="26.0"/>
+    <choices-outline>
+        <line choice="__ID__"/>
+    </choices-outline>
+    <choice id="__ID__" visible="false">
+        <pkg-ref id="__ID__"/>
+    </choice>
+    <pkg-ref id="__ID__" version="__VERSION__" onConclusion="none">__ID__-component.pkg</pkg-ref>
+</installer-gui-script>

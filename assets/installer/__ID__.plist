@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- macOS 27 ties a background item to the code hash of the program it names.
+     Named here is /bin/sh, which execs the installed app, so an update is
+     accepted. When the app is gone the shell takes its own job out of launchd. -->
+<dict>
+	<key>Label</key><string>__SERVICE__</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>[ -x "$0" ] || { /bin/launchctl bootout "gui/$(/usr/bin/id -u)/__SERVICE__" 2>/dev/null; exit 0; }; exec "$0" service</string>
+		<string>/Applications/__NAME__.app/Contents/MacOS/__NAME__</string>
+	</array>
+	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key>
+	<dict><key>SuccessfulExit</key><false/></dict>
+	<key>ThrottleInterval</key><integer>10</integer>
+	<key>ProcessType</key><string>Background</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>__ID__</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LAUNCHED_AS_LOGIN_ITEM</key><string>1</string>
+	</dict>
+</dict>
+</plist>
